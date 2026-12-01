@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ride&amp;Lift — велозаїзди, мотозаїзди, біг, силові тренування та щоденник харчування" />
+  <title>Ride&amp;Lift</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- Landing page shown before the tracker. Replace the image URLs with local files in images/. -->
+<section id="landing-page" class="landing-page">
+  <header class="landing-header">
+    <a class="logo" href="#landing-top" aria-label="Ride&Lift">
+      <img class="logo-image" src="logo.png" alt="" />
+      <span>Ride<span class="amp">&amp;</span>Lift</span>
+    </a>
+    <div class="landing-auth-actions">
+      <button id="btn-signin-landing" class="btn btn-ghost" type="button" title="Увійти через Google">
+        <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.2l6.8-6.8C35.8 2.4 30.2 0 24 0 14.7 0 6.7 5.5 2.7 13.5l7.9 6.1C12.5 13.1 17.8 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17z"/>
+          <path fill="#FBBC05" d="M10.6 28.4A14.5 14.5 0 0 1 9.5 24c0-1.5.3-3 .7-4.4L2.3 13.5A23.9 23.9 0 0 0 0 24c0 3.8.9 7.4 2.5 10.6l8.1-6.2z"/>
+          <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.6 2.3-7.7 2.3-6.2 0-11.5-4.2-13.4-9.9l-8 6.2C6.7 42.5 14.7 48 24 48z"/>
+        </svg>
+        <span>Увійти через Google</span>
+      </button>
+      <div id="landing-user-chip" class="user-chip hidden">
+        <img id="landing-user-avatar" class="user-avatar" src="" alt="" />
+        <span id="landing-user-name" class="user-name"></span>
+      </div>
+      <button id="btn-signout-landing" class="btn btn-ghost btn-sm hidden" type="button" title="Вийти з акаунта">
+        Вийти
+      </button>
+    </div>
+  </header>
+
+  <div id="landing-top" class="landing-hero">
+    <div class="landing-hero-copy">
+      <span class="landing-eyebrow">РУХАЙСЯ. ТРЕНУЙСЯ. ВІДНОВЛЮЙСЯ.</span>
+      <h1>Усі твої активності — <span>в одному ритмі</span></h1>
+      <p>Ride&amp;Lift — особистий простір для запису вело- й мотозаїздів, пробіжок, силових тренувань і турботи про харчування. Відстежуй прогрес і формуй звички у власному темпі.</p>
+      <a class="btn landing-primary" href="#landing-activities">Дізнатися більше <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="landing-hero-art" aria-hidden="true">
+      <div class="landing-orbit landing-orbit-one"></div>
+      <div class="landing-orbit landing-orbit-two"></div>
+      <img class="landing-hero-logo" src="logo.png" alt="Логотип Ride&amp;Lift" />
+      <div class="landing-hero-caption">ТВІЙ РУХ — ТВОЇ ПРАВИЛА</div>
+    </div>
+  </div>
+
+  <section id="landing-activities" class="landing-activities">
+    <div class="landing-section-heading">
+      <span class="landing-eyebrow">П’ЯТЬ НАПРЯМІВ</span>
+      <h2>Твій прогрес складається з деталей</h2>
+      <p>Обери напрям, щоб перейти одразу до потрібного розділу трекера.</p>
+    </div>
+    <div class="landing-cards">
+      <article class="landing-card" style="--landing-accent:var(--bike)">
+        <!-- Замініть src на власне фото, наприклад images/bike.jpg. -->
+        <img class="landing-card-image" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Велосипедист на тренуванні" />
+        <div class="landing-card-copy">
+          <h3>Велозаїзди</h3>
+          <p class="landing-card-summary">Маршрути, кілометри та час кожної поїздки.</p>
+          <p class="landing-card-more">Фіксуй тип покриття, середню швидкість і нотатки про обслуговування. Порівнюй заїзди та спостерігай, як зростає витривалість.</p>
+          <button type="button" class="btn landing-card-button" data-open-app="bike">Детальніше <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="landing-card" style="--landing-accent:var(--moto)">
+        <!-- Замініть src на власне фото, наприклад images/moto.jpg. -->
+        <img class="landing-card-image" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Мотоцикл у подорожі" />
+        <div class="landing-card-copy">
+          <h3>Мотозаїзди</h3>
+          <p class="landing-card-summary">Зберігай маршрути, дистанції та мотогодини.</p>
+          <p class="landing-card-more">Веди історію поїздок, додавай умови дороги й технічні нотатки. Усі виїзди залишаються впорядкованими за датою.</p>
+          <button type="button" class="btn landing-card-button" data-open-app="moto">Детальніше <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="landing-card" style="--landing-accent:var(--run)">
+        <!-- Замініть src на власне фото, наприклад images/running.jpg. -->
+        <img class="landing-card-image" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Бігун на маршруті" />
+        <div class="landing-card-copy">
+          <h3>Біг</h3>
+          <p class="landing-card-summary">Маршрути, кілометри та час кожного пробігу.</p>
+          <p class="landing-card-more">Записуй пробіжки, відстежуй дистанцію й темп та переглядай історію тренувань.</p>
+          <button type="button" class="btn landing-card-button" data-open-app="run">Детальніше <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="landing-card" style="--landing-accent:var(--gym)">
+        <!-- Замініть src на власне фото, наприклад images/strength.jpg. -->
+        <img class="landing-card-image" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Силове тренування з гантелями" />
+        <div class="landing-card-copy">
+          <h3>Силові</h3>
+          <p class="landing-card-summary">Плануй тренувальні дні та відстежуй прогрес.</p>
+          <p class="landing-card-more">Створюй шаблони вправ, записуй вагу, підходи й повторення. Аналізуй тоннаж і повертайся до історії тренувань.</p>
+          <button type="button" class="btn landing-card-button" data-open-app="gym">Детальніше <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="landing-card" style="--landing-accent:var(--nut)">
+        <!-- Замініть src на власне фото, наприклад images/nutrition.jpg. -->
+        <img class="landing-card-image" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Збалансована корисна їжа" />
+        <div class="landing-card-copy">
+          <h3>Харчування</h3>
+          <p class="landing-card-summary">Калорії, БЖУ та щоденник прийомів їжі.</p>
+          <p class="landing-card-more">Розраховуй добову ціль, зберігай улюблені страви та занось сніданки, обіди, вечері й перекуси.</p>
+          <button type="button" class="btn landing-card-button" data-open-app="nutrition">Детальніше <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════ INTERACTIVE 5-TAB GUIDE ══════════════ -->
+  <section id="landing-guide" class="landing-guide">
+    <div class="landing-section-heading">
+      <span class="landing-eyebrow">ЯК ЦЕ ПРАЦЮЄ</span>
+      <h2>Огляд розділів у деталях</h2>
+      <p>Перемикай вкладки, щоб побачити можливості кожного модуля Ride&amp;Lift.</p>
+    </div>
+
+    <div class="guide-tabs-wrap">
+      <div class="guide-tabs" role="tablist" aria-label="Гід по розділах">
+        <button type="button" class="guide-tab active" role="tab" aria-selected="true" data-guide-tab="bike">🚴 Велозаїзди</button>
+        <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide-tab="moto">🏍 Мотозаїзди</button>
+        <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide-tab="run">🏃 Біг</button>
+        <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide-tab="gym">🏋️ Силові</button>
+        <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide-tab="nutrition">🍽 Харчування</button>
+        <span class="guide-tab-runner" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="guide-panels">
+      <!-- Tab 1: Bike -->
+      <article class="guide-panel active" data-guide-panel="bike">
+        <div class="guide-copy">
+          <h3>Велозаїзди та маршрути на карті</h3>
+          <p><strong>Швидкий старт:</strong> додавай дату, покриття, час і нотатки по обслуговуванню велосипеда в одній формі.</p>
+          <ul>
+            <li><strong>Інтерактивна карта:</strong> прокладай маршрут точками — дистанція, старт, фініш і ключові орієнтири підставляються автоматично.</li>
+            <li><strong>Статистика та редагування:</strong> сумарний пробіг, середня швидкість і зручне редагування чи фільтрація записів.</li>
+          </ul>
+        </div>
+        <div class="guide-media">
+          <img class="guide-shot" src="guide-1.png" alt="Скріншот розділу Велозаїзди" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Tab 2: Moto -->
+      <article class="guide-panel" data-guide-panel="moto" hidden>
+        <div class="guide-copy">
+          <h3>Мотозаїзди, пробіг і мотогодини</h3>
+          <p><strong>Усі виїзди під контролем:</strong> фіксуй маршрути, локації, тривалість поїздок та умови дороги.</p>
+          <ul>
+            <li><strong>Автопідстановка маршруту:</strong> будуй трек на карті й отримуй точний кілометраж та опис шляху.</li>
+            <li><strong>Історія техніки:</strong> записуй заміну оливи, тиск у шинах і швидкий пошук по нотатках.</li>
+          </ul>
+        </div>
+        <div class="guide-media">
+          <img class="guide-shot" src="guide-2.png" alt="Скріншот розділу Мотозаїзди" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Tab 3: Run -->
+      <article class="guide-panel" data-guide-panel="run" hidden>
+        <div class="guide-copy">
+          <h3>Біг і контроль темпу</h3>
+          <p><strong>Чистий журнал пробіжок:</strong> зберігай дистанцію, час та відчуття після кожного тренування.</p>
+          <ul>
+            <li><strong>Маршрут за кліком:</strong> позначай точки на карті для точного підрахунку кілометрів.</li>
+            <li><strong>Підсумки активності:</strong> бачиш загальний набіг, кількість пробіжок і сумарний час.</li>
+          </ul>
+        </div>
+        <div class="guide-media">
+          <img class="guide-shot" src="guide-3.png" alt="Скріншот розділу Біг" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Tab 4: Gym -->
+      <article class="guide-panel" data-guide-panel="gym" hidden>
+        <div class="guide-copy">
+          <h3>Силові тренування та шаблони</h3>
+          <p><strong>Конструктор графіка:</strong> створюй тренувальні дні зі списком вправ, підходами, повтореннями й робочою вагою.</p>
+          <ul>
+            <li><strong>Миттєве заповнення:</strong> запускай тренування за шаблоном дня або у вільному режимі.</li>
+            <li><strong>Автоматичний тоннаж:</strong> система сама рахує навантаження за кожною вправою та зберігає історію.</li>
+          </ul>
+        </div>
+        <div class="guide-media">
+          <img class="guide-shot" src="guide-4.png" alt="Скріншот розділу Силові" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Tab 5: Nutrition (3 screenshots grouped compactly) -->
+      <article class="guide-panel guide-panel-multi" data-guide-panel="nutrition" hidden>
+        <div class="guide-copy">
+          <h3>Харчування, калькулятор цілей і швидкі страви</h3>
+          <p><strong>Щоденник + Калькулятор:</strong> розраховуй норму калорій і БЖУ за формулою Міффліна — Сан Жеора та контролюй денний прогрес.</p>
+          <ul>
+            <li><strong>Кільце прогресу та прийоми їжі:</strong> зручний розподіл на сніданок, обід, вечерю й перекуси.</li>
+            <li><strong>Швидкі страви:</strong> зберігай улюблені позиції та додавай їх у щоденник в один клік.</li>
+          </ul>
+        </div>
+        <div class="guide-media guide-media-grid">
+          <img class="guide-shot" src="guide-5.png" alt="Щоденник харчування" loading="lazy" />
+          <img class="guide-shot" src="guide-6.png" alt="Калькулятор калорій та цілей" loading="lazy" />
+          <img class="guide-shot" src="guide-7.png" alt="Швидкі страви" loading="lazy" />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════ BOTTOM FEATURE CARDS (NO IMAGES) ══════════════ -->
+  <section class="landing-benefits">
+    <div class="landing-section-heading">
+      <span class="landing-eyebrow">ПЕРЕВАГИ ПЛАТФОРМИ</span>
+      <h2>Усе потрібне для щоденної системи</h2>
+      <p>Швидка робота на телефоні й десктопі без зайвого шуму та складних налаштувань.</p>
+    </div>
+    <div class="benefits-grid">
+      <article class="benefit-card">
+        <span class="benefit-tag">Синхронізація</span>
+        <h3>Google-вхід і хмара</h3>
+        <p>Ізольоване збереження даних у Firestore для кожного акаунта з миттєвим доступом на ПК і телефоні.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-tag">Автономність</span>
+        <h3>Локальний режим і JSON</h3>
+        <p>Працює без авторизації через localStorage, а експорт та імпорт JSON завжди тримають резервну копію під рукою.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-tag">Навігація</span>
+        <h3>Розумні маршрути</h3>
+        <p>Карта Leaflet автоматично рахує дистанцію та підказує вулиці старту, фінішу й ключові орієнтири.</p>
+      </article>
+      <article class="benefit-card">
+        <span class="benefit-tag">Прогрес</span>
+        <h3>Шаблони та БЖУ</h3>
+        <p>Готові дні силових тренувань, підрахунок тоннажу й наочний баланс калорій у єдиній темній темі.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <a class="logo" href="#landing-top">
+      <img class="logo-image" src="logo.png" alt="" />
+      <span>Ride<span class="amp">&amp;</span>Lift</span>
+    </a>
+    <div class="landing-footer-note">
+      <strong>Проєкт і автори</strong>
+      <span>Del0reaN</span>
+    </div>
+    <span class="landing-footer-copy">Твій простір для руху й прогресу</span>
+  </footer>
+</section>
+
+<div id="app-shell" class="app-shell hidden">
+<div class="app-wrapper">
+
+  <!-- ══════════════ HEADER ══════════════ -->
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#landing-top" data-open-landing>
+        <img class="logo-image" src="logo.png" alt="" />
+        <span>Ride<span class="amp">&amp;</span>Lift</span>
+      </a>
+
+      <div class="header-right">
+        <span id="sync-status" class="sync-pill" title="Дані зберігаються у цьому браузері">💾 Локально</span>
+
+        <!-- Signed-in user chip -->
+        <div id="user-chip" class="user-chip hidden">
+          <img id="user-avatar" class="user-avatar" src="" alt="" />
+          <span id="user-name" class="user-name"></span>
+        </div>
+
+        <button id="btn-signin" class="btn-google" title="Увійти через Google">
+          <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.2l6.8-6.8C35.8 2.4 30.2 0 24 0 14.7 0 6.7 5.5 2.7 13.5l7.9 6.1C12.5 13.1 17.8 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17z"/>
+            <path fill="#FBBC05" d="M10.6 28.4A14.5 14.5 0 0 1 9.5 24c0-1.5.3-3 .7-4.4L2.3 13.5A23.9 23.9 0 0 0 0 24c0 3.8.9 7.4 2.5 10.6l8.1-6.2z"/>
+            <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.6 2.3-7.7 2.3-6.2 0-11.5-4.2-13.4-9.9l-8 6.2C6.7 42.5 14.7 48 24 48z"/>
+          </svg>
+          <span class="btn-label">Увійти через Google</span>
+        </button>
+
+        <button id="btn-signout" class="btn btn-ghost btn-sm hidden" title="Вийти з акаунта">
+          Вийти
+        </button>
+
+        <details class="data-menu">
+          <summary class="btn btn-ghost btn-sm">⚙ Дані</summary>
+          <div class="data-menu-panel">
+            <button id="btn-export" class="btn btn-ghost btn-sm" type="button">📤 Експорт JSON</button>
+            <button id="btn-import" class="btn btn-ghost btn-sm" type="button">📥 Імпорт JSON</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-open-landing>← На головну</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════ NAVIGATION ══════════════ -->
+  <nav class="tabs" role="tablist">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="overview"  role="tab" aria-selected="true">📊 Огляд</button>
+      <button class="tab-btn"        data-tab="bike"      role="tab" aria-selected="false">🚴 Велозаїзди</button>
+      <button class="tab-btn"        data-tab="moto"      role="tab" aria-selected="false">🏍 Мотозаїзди</button>
+      <button class="tab-btn"        data-tab="run"       role="tab" aria-selected="false">🏃 Біг</button>
+      <button class="tab-btn"        data-tab="gym"       role="tab" aria-selected="false">🏋️ Силові</button>
+      <button class="tab-btn"        data-tab="nutrition" role="tab" aria-selected="false">🍽 Харчування</button>
+    </div>
+  </nav>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main>
+
+    <!-- ──────────────────────────────────
+         1. ОГЛЯД (ДАШБОРД)
+    ──────────────────────────────────── -->
+    <section id="section-overview" class="section active">
+      <div class="section-header">
+        <h2>Загальний огляд</h2>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card" style="--accent:var(--bike)">
+          <div class="stat-label">Велозаїзди</div>
+          <div class="stat-value"><span id="ov-bike-km">0.0</span> <span class="text-sm text-muted">км</span></div>
+          <div class="stat-sub"><span id="ov-bike-rides">0</span> заїздів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--moto)">
+          <div class="stat-label">Мотозаїзди</div>
+          <div class="stat-value"><span id="ov-moto-km">0.0</span> <span class="text-sm text-muted">км</span></div>
+          <div class="stat-sub"><span id="ov-moto-rides">0</span> виїздів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--run)">
+          <div class="stat-label">Біг</div>
+          <div class="stat-value"><span id="ov-run-km">0.0</span> <span class="text-sm text-muted">км</span></div>
+          <div class="stat-sub"><span id="ov-run-count">0</span> пробіжок</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--gym)">
+          <div class="stat-label">Силові тренування</div>
+          <div class="stat-value"><span id="ov-gym-tons">0.0</span> <span class="text-sm text-muted">т</span></div>
+          <div class="stat-sub"><span id="ov-gym-days">0</span> тренувань</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--nut)">
+          <div class="stat-label">Калорії сьогодні</div>
+          <div class="stat-value" id="ov-nut-kcal">0</div>
+          <div class="stat-sub" id="ov-nut-sub">Ціль не задана</div>
+        </div>
+      </div>
+
+      <div class="ov-grid">
+        <!-- Today's Nutrition Progress (Cronometer-style) -->
+        <div class="card">
+          <div class="card-title">
+            <span>🍽 Прогрес харчування сьогодні</span>
+            <span class="badge badge-nut num" id="ov-nut-pct">0%</span>
+          </div>
+          <div id="ov-nut-bars" class="macro-progress-list"></div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="card">
+          <div class="card-title">
+            <span>🕒 Останні активності</span>
+          </div>
+          <div id="ov-recent" class="activity-feed"></div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-title">🚴 Топ велозаїздів (км)</div>
+          <div id="bike-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏍 Топ мотозаїздів (км)</div>
+          <div id="moto-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏃 Топ пробіжок (км)</div>
+          <div id="run-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏋️ Топ вправ за тоннажем (кг)</div>
+          <div id="gym-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────
+         2. ВЕЛОЗАЇЗДИ
+    ──────────────────────────────────── -->
+    <section id="section-bike" class="section" hidden>
+      <div class="stat-grid">
+        <div class="stat-card" style="--accent:var(--bike)">
+          <div class="stat-label">Загальний пробіг</div>
+          <div class="stat-value" id="bike-stat-km">0.0</div>
+          <div class="stat-sub">кілометрів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--bike)">
+          <div class="stat-label">Кількість заїздів</div>
+          <div class="stat-value" id="bike-stat-rides">0</div>
+          <div class="stat-sub">записів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--bike)">
+          <div class="stat-label">Час у дорозі</div>
+          <div class="stat-value" style="font-size:1.3rem" id="bike-stat-time">—</div>
+          <div class="stat-sub">сумарно</div>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="card">
+          <div class="card-title">🚴 Додати велозаїзд</div>
+          <form id="bike-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bike-date">Дата *</label>
+                <input type="date" id="bike-date" required />
+              </div>
+              <div class="form-group">
+                <label for="bike-surface">Тип покриття</label>
+                <select id="bike-surface">
+                  <option value="">— Не вказано —</option>
+                  <option>Асфальт / Шосе</option>
+                  <option>Ґрунт / MTB</option>
+                  <option>Гравій</option>
+                  <option>Змішане</option>
+                  <option>Велотрек</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bike-name">Маршрут *</label>
+              <input type="text" id="bike-name" placeholder="Наприклад: Парк — Набережна (кільце)" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bike-distance">Дистанція (км) *</label>
+                <input type="number" id="bike-distance" min="0.1" step="0.01" placeholder="42.5" required />
+                <input type="hidden" id="bike-route-points" value="[]" />
+                <button type="button" class="btn btn-ghost btn-sm route-open-button" onclick="openRoutePicker('bike-distance','bike-route-points','bike')">🗺 Маршрут на карті</button>
+              </div>
+              <div class="form-group">
+                <label for="bike-duration">Час (хв або г:хх)</label>
+                <input type="text" id="bike-duration" placeholder="95 або 1:35" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bike-notes">Нотатки по техніці / обслуговуванню</label>
+              <textarea id="bike-notes" placeholder="Змастив ланцюг, тиск у шинах, стан гальм…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-bike btn-full">➕ Додати заїзд</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="filter-bar">
+            <input type="text" id="bike-filter" placeholder="🔍 Пошук за маршрутом або нотатками…" />
+            <select id="bike-surface-filter">
+              <option value="">Усі покриття</option>
+              <option>Асфальт / Шосе</option>
+              <option>Ґрунт / MTB</option>
+              <option>Гравій</option>
+              <option>Змішане</option>
+              <option>Велотрек</option>
+            </select>
+          </div>
+          <div class="records-list" id="bike-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────
+         3. МОТОЗАЇЗДИ
+    ──────────────────────────────────── -->
+    <section id="section-moto" class="section" hidden>
+      <div class="stat-grid">
+        <div class="stat-card" style="--accent:var(--moto)">
+          <div class="stat-label">Загальний пробіг</div>
+          <div class="stat-value" id="moto-stat-km">0.0</div>
+          <div class="stat-sub">кілометрів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--moto)">
+          <div class="stat-label">Кількість виїздів</div>
+          <div class="stat-value" id="moto-stat-rides">0</div>
+          <div class="stat-sub">записів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--moto)">
+          <div class="stat-label">Тривалість</div>
+          <div class="stat-value" style="font-size:1.3rem" id="moto-stat-time">—</div>
+          <div class="stat-sub">сумарно</div>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="card">
+          <div class="card-title">🏍 Додати мотозаїзд</div>
+          <form id="moto-form" novalidate>
+            <div class="form-group">
+              <label for="moto-date">Дата *</label>
+              <input type="date" id="moto-date" style="--focus-color:var(--moto)" required />
+            </div>
+            <div class="form-group">
+              <label for="moto-name">Маршрут / локація *</label>
+              <input type="text" id="moto-name" style="--focus-color:var(--moto)" placeholder="Наприклад: Серпантин — Перевал" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="moto-distance">Дистанція (км) *</label>
+                <input type="number" id="moto-distance" style="--focus-color:var(--moto)" min="0.1" step="0.01" placeholder="145" required />
+                <input type="hidden" id="moto-route-points" value="[]" />
+                <button type="button" class="btn btn-ghost btn-sm route-open-button" onclick="openRoutePicker('moto-distance','moto-route-points','moto')">🗺 Маршрут на карті</button>
+              </div>
+              <div class="form-group">
+                <label for="moto-duration">Тривалість / мотогодини</label>
+                <input type="text" id="moto-duration" style="--focus-color:var(--moto)" placeholder="2:15 або 2.2 м/г" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="moto-notes">Нотатки по техніці / умовах</label>
+              <textarea id="moto-notes" style="--focus-color:var(--moto)" placeholder="Заміна оливи, тиск 2.4/2.6, сухий асфальт…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-moto btn-full">➕ Додати мотозаїзд</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="filter-bar">
+            <input type="text" id="moto-filter" style="--focus-color:var(--moto)" placeholder="🔍 Пошук за маршрутом або нотатками…" />
+          </div>
+          <div class="records-list" id="moto-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────
+         4. БІГ
+    ──────────────────────────────────── -->
+    <section id="section-run" class="section" hidden>
+      <div class="stat-grid">
+        <div class="stat-card" style="--accent:var(--run)">
+          <div class="stat-label">Загальна дистанція</div>
+          <div class="stat-value" id="run-stat-km">0.0</div>
+          <div class="stat-sub">кілометрів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--run)">
+          <div class="stat-label">Кількість пробіжок</div>
+          <div class="stat-value" id="run-stat-count">0</div>
+          <div class="stat-sub">записів</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--run)">
+          <div class="stat-label">Час бігу</div>
+          <div class="stat-value" style="font-size:1.3rem" id="run-stat-time">—</div>
+          <div class="stat-sub">сумарно</div>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="card">
+          <div class="card-title">🏃 Додати пробіжку</div>
+          <form id="run-form" novalidate>
+            <div class="form-group">
+              <label for="run-date">Дата *</label>
+              <input type="date" id="run-date" style="--focus-color:var(--run)" required />
+            </div>
+            <div class="form-group">
+              <label for="run-name">Маршрут *</label>
+              <input type="text" id="run-name" style="--focus-color:var(--run)" placeholder="Наприклад: Ранкова пробіжка в парку" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="run-distance">Дистанція (км) *</label>
+                <input type="number" id="run-distance" style="--focus-color:var(--run)" min="0.1" step="0.01" placeholder="5.0" required />
+                <input type="hidden" id="run-route-points" value="[]" />
+                <button type="button" class="btn btn-ghost btn-sm route-open-button" onclick="openRoutePicker('run-distance','run-route-points','run')">🗺 Маршрут на карті</button>
+              </div>
+              <div class="form-group">
+                <label for="run-duration">Час (хв або г:хх)</label>
+                <input type="text" id="run-duration" style="--focus-color:var(--run)" placeholder="32 або 0:32" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="run-notes">Нотатки</label>
+              <textarea id="run-notes" style="--focus-color:var(--run)" placeholder="Самопочуття, погода, темп…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-run btn-full">➕ Додати пробіжку</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="filter-bar">
+            <input type="text" id="run-filter" style="--focus-color:var(--run)" placeholder="🔍 Пошук за маршрутом або нотатками…" />
+          </div>
+          <div class="records-list" id="run-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────
+         5. СИЛОВІ
+    ──────────────────────────────────── -->
+    <section id="section-gym" class="section" hidden>
+      <div class="stat-grid">
+        <div class="stat-card" style="--accent:var(--gym)">
+          <div class="stat-label">Загальний тоннаж</div>
+          <div class="stat-value" id="gym-stat-tonnage">0.0</div>
+          <div class="stat-sub">тонн</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--gym)">
+          <div class="stat-label">Підходів виконано</div>
+          <div class="stat-value" id="gym-stat-sets">0</div>
+          <div class="stat-sub">усього</div>
+        </div>
+        <div class="stat-card" style="--accent:var(--gym)">
+          <div class="stat-label">Тренувань</div>
+          <div class="stat-value" id="gym-stat-days">0</div>
+          <div class="stat-sub">записано</div>
+        </div>
+      </div>
+
+      <div class="sub-tabs" style="--sub-accent:var(--gym)">
+        <button class="sub-tab-btn active" data-group="gym" data-panel="schedule" aria-selected="true">📅 Графік і шаблони</button>
+        <button class="sub-tab-btn"        data-group="gym" data-panel="log" aria-selected="false">📝 Історія тренувань</button>
+      </div>
+
+      <!-- Конструктор графіка -->
+      <div id="gym-panel-schedule" class="sub-panel active">
+        <div class="section-header">
+          <div>
+            <h3>Конструктор тренувальних днів</h3>
+            <p class="text-sm">Створюйте шаблони днів та додавайте вправи для швидкого заповнення тренування</p>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button onclick="openWorkoutModal()" class="btn btn-ghost btn-sm">▶ Вільне тренування</button>
+            <button onclick="openAddScheduleModal()" class="btn btn-gym btn-sm">+ Новий день</button>
+          </div>
+        </div>
+        <div id="schedules-list" class="schedules-grid"></div>
+      </div>
+
+      <!-- Історія тренувань -->
+      <div id="gym-panel-log" class="sub-panel" hidden>
+        <div class="section-header">
+          <h3>Історія тренувань</h3>
+          <button onclick="openWorkoutModal()" class="btn btn-gym btn-sm">▶ Записати тренування</button>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="gym-log-filter" style="--focus-color:var(--gym)" placeholder="🔍 Фільтр за вправою або днем…" />
+        </div>
+        <div id="workouts-list"></div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────
+         6. ХАРЧУВАННЯ (Cronometer + FatSecret)
+    ──────────────────────────────────── -->
+    <section id="section-nutrition" class="section" hidden>
+      <div class="sub-tabs" style="--sub-accent:var(--nut)">
+        <button class="sub-tab-btn active" data-group="nut" data-panel="diary" aria-selected="true">🥗 Щоденник харчування</button>
+        <button class="sub-tab-btn"        data-group="nut" data-panel="dishes" aria-selected="false">⭐ Швидкі страви</button>
+        <button class="sub-tab-btn"        data-group="nut" data-panel="calc" aria-selected="false">🧮 Калькулятор і цілі</button>
+      </div>
+
+      <!-- Панель 1: Щоденник за дату (Cronometer + FatSecret) -->
+      <div id="nut-panel-diary" class="sub-panel active">
+        <div class="diary-toolbar">
+          <div class="date-nav">
+            <button class="btn btn-ghost btn-sm" onclick="shiftDiaryDate(-1)" title="Попередній день">◀</button>
+            <input type="date" id="diary-date" style="--focus-color:var(--nut)" />
+            <button class="btn btn-ghost btn-sm" onclick="shiftDiaryDate(1)" title="Наступний день">▶</button>
+          </div>
+          <button class="btn btn-nut btn-sm" onclick="openFoodModal()">+ Додати прийом їжі</button>
+        </div>
+
+        <!-- Cronometer-style Ring & Macro Progress -->
+        <div class="card mb-2">
+          <div class="crono-summary">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 160 160">
+                <circle class="ring-bg" cx="80" cy="80" r="66"></circle>
+                <circle class="ring-fg" id="nut-ring-fg" cx="80" cy="80" r="66"
+                        stroke-dasharray="414.69" stroke-dashoffset="414.69"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-center-val" id="diary-ring-val">0</div>
+                <div class="ring-center-lbl" id="diary-ring-lbl">залишилось ккал</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="kcal-trio">
+                <div class="kcal-trio-item">
+                  <div class="kcal-trio-lbl">Ціль</div>
+                  <div class="kcal-trio-val diary-summary-val" id="diary-target-kcal">2000</div>
+                </div>
+                <div class="kcal-trio-item">
+                  <div class="kcal-trio-lbl">З'їдено</div>
+                  <div class="kcal-trio-val diary-summary-val" id="diary-eaten-kcal" style="color:var(--nut)">0</div>
+                </div>
+                <div class="kcal-trio-item">
+                  <div class="kcal-trio-lbl" id="diary-rem-label">Залишилось</div>
+                  <div class="kcal-trio-val diary-summary-val" id="diary-rem-kcal">2000</div>
+                </div>
+              </div>
+              <div id="diary-macro-bars" class="macro-progress-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FatSecret-style Meal Groups -->
+        <div id="meals-grid" class="meals-grid"></div>
+      </div>
+
+      <!-- Панель 2: Швидкі збережені страви -->
+      <div id="nut-panel-dishes" class="sub-panel" hidden>
+        <div class="split-layout">
+          <div class="card">
+            <div class="card-title">⭐ Нова швидка страва</div>
+            <form id="dish-form" novalidate>
+              <div class="form-group">
+                <label for="dish-name">Назва страви *</label>
+                <input type="text" id="dish-name" style="--focus-color:var(--nut)" placeholder="Вівсянка з протеїном і бананом" required />
+                <div class="photo-ai-row">
+                  <button type="button" class="btn btn-ghost btn-sm photo-ai-btn" data-photo-trigger="dish">
+                    <span class="photo-ai-icon" aria-hidden="true">📷</span>
+                    <span class="photo-ai-label">Визначити за фото</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-xs photo-key-btn" data-photo-key-toggle="dish" title="Ключ Gemini API">🔑</button>
+                  <input type="file" id="dish-photo-input" class="hidden" accept="image/*" />
+                </div>
+                <div id="dish-photo-status" class="photo-ai-status hidden" aria-live="polite"></div>
+                <div id="dish-key-box" class="photo-key-box hidden">
+                  <input type="password" id="dish-key-input" placeholder="Вставте Gemini API-ключ (AIza...)" autocomplete="off" style="--focus-color:var(--nut)" />
+                  <button type="button" class="btn btn-nut btn-xs" onclick="saveGeminiKeyFromBox('dish')">Зберегти</button>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dish-kcal">Калорії (ккал) *</label>
+                  <input type="number" id="dish-kcal" style="--focus-color:var(--nut)" min="0" step="1" placeholder="420" required />
+                </div>
+                <div class="form-group">
+                  <label for="dish-protein">Білки (г)</label>
+                  <input type="number" id="dish-protein" style="--focus-color:var(--nut)" min="0" step="0.1" placeholder="32" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dish-fat">Жири (г)</label>
+                  <input type="number" id="dish-fat" style="--focus-color:var(--nut)" min="0" step="0.1" placeholder="9" />
+                </div>
+                <div class="form-group">
+                  <label for="dish-carbs">Вуглеводи (г)</label>
+                  <input type="number" id="dish-carbs" style="--focus-color:var(--nut)" min="0" step="0.1" placeholder="54" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-nut btn-full">💾 Зберегти страву</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="section-header">
+              <h3>Збережені страви (швидке додавання в щоденник)</h3>
+            </div>
+            <div id="quick-dishes-list" class="quick-dishes-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Панель 3: Калькулятор калорій та цілей (Міффліна — Сан Жеора) -->
+      <div id="nut-panel-calc" class="sub-panel" hidden>
+        <div class="split-layout">
+          <div class="card">
+            <div class="card-title">🧮 Параметри та мета</div>
+            <form id="nutrition-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nut-gender">Стать *</label>
+                  <select id="nut-gender" style="--focus-color:var(--nut)" required>
+                    <option value="">— Оберіть —</option>
+                    <option value="male">Чоловік</option>
+                    <option value="female">Жінка</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="nut-age">Вік (років) *</label>
+                  <input type="number" id="nut-age" style="--focus-color:var(--nut)" min="12" max="110" placeholder="30" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nut-height">Зріст (см) *</label>
+                  <input type="number" id="nut-height" style="--focus-color:var(--nut)" min="100" max="240" placeholder="178" required />
+                </div>
+                <div class="form-group">
+                  <label for="nut-weight">Вага (кг) *</label>
+                  <input type="number" id="nut-weight" style="--focus-color:var(--nut)" min="30" max="250" step="0.1" placeholder="80" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="nut-activity">Рівень активності *</label>
+                <select id="nut-activity" style="--focus-color:var(--nut)" required>
+                  <option value="">— Оберіть —</option>
+                  <option value="1.2">Низький (сидяча робота, мінімум руху)</option>
+                  <option value="1.375">Помірний (1–3 тренування на тиждень)</option>
+                  <option value="1.55">Високий (4–5 тренувань на тиждень)</option>
+                  <option value="1.725">Дуже високий (щоденні інтенсивні навантаження)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nut-goal">Мета *</label>
+                <select id="nut-goal" style="--focus-color:var(--nut)" required>
+                  <option value="">— Оберіть —</option>
+                  <option value="loss">Схуднення (−20%)</option>
+                  <option value="maintain">Підтримка (= TDEE)</option>
+                  <option value="gain">Набір маси (+12%)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-nut btn-full">📊 Розрахувати і зберегти ціль</button>
+            </form>
+          </div>
+
+          <div id="nutrition-result" class="hidden">
+            <div class="stat-grid">
+              <div class="stat-card" style="--accent:var(--bike)">
+                <div class="stat-label">Базовий обмін (BMR)</div>
+                <div class="stat-value" id="nut-bmr">—</div>
+                <div class="stat-sub">ккал / доба</div>
+              </div>
+              <div class="stat-card" style="--accent:var(--warning)">
+                <div class="stat-label">Добова норма (TDEE)</div>
+                <div class="stat-value" id="nut-tdee">—</div>
+                <div class="stat-sub">ккал / доба</div>
+              </div>
+              <div class="stat-card" style="--accent:var(--nut)">
+                <div class="stat-label">Цільова калорійність</div>
+                <div class="stat-value" id="nut-target">—</div>
+                <div class="stat-sub">ккал / доба</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Рекомендований баланс БЖУ</div>
+              <div id="nut-macros" class="macro-progress-list"></div>
+              <p class="text-sm text-muted mt-2" id="nut-formula-note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ══════════════ MODAL: WORKOUT ══════════════ -->
+<div class="modal-overlay hidden" id="workout-modal">
+  <div class="modal-box modal-lg">
+    <div class="modal-header">
+      <h3>🏋️ Запис тренування</h3>
+      <button class="modal-close" onclick="closeWorkoutModal()" aria-label="Закрити">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="wk-date">Дата *</label>
+          <input type="date" id="wk-date" style="--focus-color:var(--gym)" />
+        </div>
+        <div class="form-group">
+          <label for="wk-schedule-sel">День графіка (шаблон)</label>
+          <select id="wk-schedule-sel" onchange="onWorkoutScheduleChange()" style="--focus-color:var(--gym)">
+            <option value="">— Вільне тренування —</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="wk-name">Назва / коментар</label>
+        <input type="text" id="wk-name" style="--focus-color:var(--gym)" placeholder="Наприклад: День A — Тяга" />
+      </div>
+
+      <div class="exercises-table-wrap">
+        <table class="exercises-table">
+          <thead>
+            <tr>
+              <th>Вправа</th>
+              <th style="width:90px">Вага, кг</th>
+              <th style="width:76px">Підходи</th>
+              <th style="width:76px">Повт.</th>
+              <th style="width:88px">Тоннаж</th>
+              <th style="width:36px"></th>
+            </tr>
+          </thead>
+          <tbody id="wk-exercises-body"></tbody>
+        </table>
+      </div>
+      <button onclick="addWorkoutExRow()" class="btn btn-ghost btn-sm mt-1">+ Додати вправу</button>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeWorkoutModal()" class="btn btn-ghost">Скасувати</button>
+      <button onclick="saveWorkout()" class="btn btn-gym">💾 Зберегти тренування</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL: FOOD ENTRY ══════════════ -->
+<div class="modal-overlay hidden" id="food-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>🍽 Додати прийом їжі</h3>
+      <button class="modal-close" onclick="closeFoodModal()" aria-label="Закрити">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="food-entry-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="food-meal">Прийом їжі *</label>
+            <select id="food-meal" style="--focus-color:var(--nut)" required>
+              <option value="breakfast">🌅 Сніданок</option>
+              <option value="lunch">☀️ Обід</option>
+              <option value="dinner">🌙 Вечеря</option>
+              <option value="snack">🍎 Перекус</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="food-quick-sel">Зі збережених страв</label>
+            <select id="food-quick-sel" onchange="fillFromQuickDish()" style="--focus-color:var(--nut)">
+              <option value="">— Ввести вручну —</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="food-name">Назва страви / продукту *</label>
+          <input type="text" id="food-name" style="--focus-color:var(--nut)" placeholder="Куряче філе з рисом" required />
+          <div class="photo-ai-row">
+            <button type="button" class="btn btn-ghost btn-sm photo-ai-btn" data-photo-trigger="food">
+              <span class="photo-ai-icon" aria-hidden="true">📷</span>
+              <span class="photo-ai-label">Визначити за фото</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-xs photo-key-btn" data-photo-key-toggle="food" title="Ключ Gemini API">🔑</button>
+            <input type="file" id="food-photo-input" class="hidden" accept="image/*" />
+          </div>
+          <div id="food-photo-status" class="photo-ai-status hidden" aria-live="polite"></div>
+          <div id="food-key-box" class="photo-key-box hidden">
+            <input type="password" id="food-key-input" placeholder="Вставте Gemini API-ключ (AIza...)" autocomplete="off" style="--focus-color:var(--nut)" />
+            <button type="button" class="btn btn-nut btn-xs" onclick="saveGeminiKeyFromBox('food')">Зберегти</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="food-kcal">Калорії (ккал) *</label>
+            <input type="number" id="food-kcal" style="--focus-color:var(--nut)" min="0" step="1" placeholder="450" required />
+          </div>
+          <div class="form-group">
+            <label for="food-protein">Білки (г)</label>
+            <input type="number" id="food-protein" style="--focus-color:var(--nut)" min="0" step="0.1" placeholder="38" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="food-fat">Жири (г)</label>
+            <input type="number" id="food-fat" style="--focus-color:var(--nut)" min="0" step="0.1" placeholder="10" />
+          </div>
+          <div class="form-group">
+            <label for="food-carbs">Вуглеводи (г)</label>
+            <input type="number" id="food-carbs" style="--focus-color:var(--nut)" min="0" step="0.1" placeholder="52" />
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:.45rem;text-transform:none;font-size:.82rem;cursor:pointer;margin-top:.2rem">
+          <input type="checkbox" id="food-save-dish" style="width:15px;height:15px;appearance:auto;-webkit-appearance:auto" />
+          Зберегти також у «Швидкі страви»
+        </label>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button onclick="closeFoodModal()" class="btn btn-ghost">Скасувати</button>
+      <button onclick="submitFoodEntry()" class="btn btn-nut">💾 Додати</button>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive route picker for bike, moto and running records -->
+<div class="modal-overlay hidden" id="route-modal" role="dialog" aria-modal="true" aria-labelledby="route-modal-title" aria-describedby="route-modal-help">
+  <div class="modal-box modal-lg route-modal-box">
+    <div class="modal-header">
+      <h3 id="route-modal-title">🗺 Маршрут на карті</h3>
+      <button class="modal-close" type="button" onclick="closeRoutePicker()" aria-label="Закрити">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="route-modal-help" class="route-help">Клацайте по карті, щоб додавати точки маршруту. Перетягніть маркер, щоб змінити точку. Для прокладання дороги точки надсилаються безкоштовному сервісу OpenStreetMap; якщо він недоступний, буде показана пряма лінія.</p>
+      <div id="route-map" class="route-map" aria-label="Інтерактивна карта маршруту"></div>
+      <div class="route-controls">
+        <div>
+          <strong id="route-distance-label" class="route-distance-label">0,00 км</strong>
+          <span id="route-status" class="route-status">Додайте щонайменше дві точки.</span>
+        </div>
+        <div class="route-buttons">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="undoRoutePoint()">Скасувати останню точку</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="clearRoutePoints()">Очистити точки</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" onclick="closeRoutePicker()">Скасувати</button>
+      <button type="button" class="btn btn-bike" id="route-save-button" onclick="applyRouteDistance()" disabled>Зберегти дистанцію</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shared editor for stored activity and food records -->
+<div class="modal-overlay hidden" id="edit-record-modal" role="dialog" aria-modal="true" aria-labelledby="edit-record-title">
+  <div class="modal-box modal-lg">
+    <div class="modal-header">
+      <h3 id="edit-record-title">Редагувати запис</h3>
+      <button class="modal-close" type="button" onclick="closeRecordEditor()" aria-label="Закрити">✕</button>
+    </div>
+    <form id="edit-record-form" class="edit-record-form" novalidate onsubmit="saveEditedRecord(event)">
+      <div class="modal-body" id="edit-record-fields"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" onclick="closeRecordEditor()">Скасувати</button>
+        <button class="btn btn-bike" type="submit">Зберегти зміни</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="gym-dialog-modal" role="dialog" aria-modal="true" aria-labelledby="gym-dialog-title" aria-describedby="gym-dialog-message">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="gym-dialog-title">Підтвердження</h3>
+      <button class="modal-close" type="button" onclick="closeGymDialog(null)" aria-label="Закрити">✕</button>
+    </div>
+    <form id="gym-dialog-form" class="edit-record-form" novalidate onsubmit="submitGymDialog(event)">
+      <div class="modal-body">
+        <p id="gym-dialog-message"></p>
+        <div class="form-group hidden" id="gym-dialog-input-group">
+          <label for="gym-dialog-input" id="gym-dialog-input-label">Назва</label>
+          <input type="text" id="gym-dialog-input" style="--focus-color:var(--gym)" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" id="gym-dialog-cancel" onclick="closeGymDialog(null)">Скасувати</button>
+        <button class="btn btn-gym" type="submit" id="gym-dialog-confirm">Підтвердити</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script src="js/gemini-config.local.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
