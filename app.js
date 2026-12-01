@@ -2655,7 +2655,7 @@ function initNutrition() {
 // або прозору відповідь Gemini API.
 const GEMINI_PROXY_URL   = '';
 const GEMINI_KEY_STORAGE = 'rideAndLiftGeminiKey';
-const GEMINI_MODEL       = 'gemini-2.5-flash';
+const GEMINI_MODEL       = 'gemini-3.5-flash-lite';
 
 function getGeminiProxyUrl() {
   const localProxy = typeof window !== 'undefined' ? window.GEMINI_LOCAL_CONFIG?.proxyUrl : '';
